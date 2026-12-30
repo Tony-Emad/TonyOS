@@ -3,6 +3,8 @@
 <p align="center">
   <a href="https://github.com/Tony-Emad/TonyOS/actions/workflows/build.yml"><img src="https://github.com/Tony-Emad/TonyOS/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
   <a href="https://github.com/Tony-Emad/TonyOS/stargazers"><img src="https://img.shields.io/github/stars/Tony-Emad/TonyOS?style=flat&color=ffb800" alt="GitHub stars"></a>
+  <a href="https://github.com/Tony-Emad/TonyOS/releases/latest"><img src="https://img.shields.io/github/v/release/Tony-Emad/TonyOS?color=22c55e" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/ESP32--S3-ESP--IDF%205.3-e7352c" alt="ESP32-S3, ESP-IDF 5.3">
   <img src="https://img.shields.io/badge/LVGL-9.2.2-2196f3" alt="LVGL 9.2.2">
   <img src="https://img.shields.io/badge/C%2B%2B-17-00599c" alt="C++17">
@@ -34,6 +36,7 @@ If you like it, a ⭐ helps other people find it.
 - [FAQ](#faq)
 - [Contributing](#contributing)
 - [Credits](#credits)
+- [License](#license)
 
 ## Features
 
@@ -72,12 +75,12 @@ If you like it, a ⭐ helps other people find it.
 
 ## Download and flash
 
-The quickest way to get TonyOS on the board. You don't need to build anything.
+The quickest way to get TonyOS on the board. You don't need to build anything. All versions are on the [Releases page](https://github.com/Tony-Emad/TonyOS/releases).
 
 | File | For |
 |---|---|
-| [TonyOS-0.1.15-ESP32-4848S040.bin](downloads/TonyOS-0.1.15-ESP32-4848S040.bin) | The panel: one file with everything, flashed at address `0x0` |
-| [TonyX-1.0.0.dmg](downloads/TonyX-1.0.0.dmg) | The Mac app, macOS 14 or later |
+| [TonyOS-0.1.15-ESP32-4848S040.bin](https://github.com/Tony-Emad/TonyOS/releases/download/v0.1.15/TonyOS-0.1.15-ESP32-4848S040.bin) | The panel: one file with everything, flashed at address `0x0` |
+| [TonyX-1.0.0.dmg](https://github.com/Tony-Emad/TonyOS/releases/download/v0.1.15/TonyX-1.0.0.dmg) | The Mac app, macOS 14 or later |
 
 > [!WARNING]
 > Flashing replaces the software on the board and its settings. To be able to go back, save a copy first:
@@ -211,7 +214,6 @@ TonyOS/
 │   ├── apps/          # 5. the apps and their list (registry.cpp)
 │   └── fonts/         # generated fonts and icons
 ├── companion/TonyX/   # TonyX for Mac (Swift)
-├── downloads/         # ready firmware and Mac app
 ├── docs/              # hardware, TonyX docs, Bluetooth remote page, images
 ├── tools/             # flashing, font and icon generators, update publishing
 ├── lib/lvgl/          # LVGL 9.2.2 (git submodule)
@@ -283,6 +285,7 @@ Bug reports, ideas and pull requests are welcome.
 
 - **Found a bug?** [Open an issue](https://github.com/Tony-Emad/TonyOS/issues) with your board version, the TonyOS version and the steps. Settings → System → Developer options → Logs often shows the cause.
 - **Sending code?** Check it in the simulator with `make sim` first. Every pull request builds the simulator and the firmware.
+- **Read first:** [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Security problems go to [SECURITY.md](SECURITY.md).
 - **Built an app or a case for the panel?** Open an issue with a picture.
 
 ## Credits
@@ -291,5 +294,11 @@ Bug reports, ideas and pull requests are welcome.
 - [ESP-IDF](https://github.com/espressif/esp-idf) and [PlatformIO](https://platformio.org) for the firmware
 - [Inter](https://rsms.me/inter/), Noto Sans Arabic and [Material Symbols](https://fonts.google.com/icons) for text and icons
 - [Twemoji](https://github.com/jdecked/twemoji) for emoji
+
+All licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+[MIT](LICENSE): use it, change it and share it, also in commercial projects. Just keep the copyright notice.
 
 Made by [Tony Emad](https://github.com/Tony-Emad).
