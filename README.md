@@ -40,13 +40,62 @@ If you like it, a ⭐ helps other people find it.
 
 ## Features
 
-- **Shell:** lock screen, home pages with a dock, app library, notification shade, quick settings, back gesture.
-- **Look:** light, dark and auto themes, 8 wallpapers or your own picture, accent colors, two icon styles.
-- **Security:** PIN or pattern lock, a password for the web panel.
-- **Connections:** Wi-Fi, web panel, HTTP API, Bluetooth LE remote, TonyX for Mac.
-- **Updates:** over Wi-Fi, from the web panel, from the SD card or by USB. If a new version doesn't start, the board goes back to the old one.
-- **Power:** auto sleep, battery saver, optional Li-ion battery reading.
-- **Apps:** TonyX, Clock with alarms, Photos, To-Do, Quotes, Files, Settings, Snake, 2048, Tic-Tac-Toe, Breakout, Unblock.
+**At a glance:** a full phone-style shell, 12 apps and games, a web panel, a Bluetooth remote, a Mac companion, safe updates and a simulator.
+
+### 📱 System
+
+| Feature | Details |
+|---|---|
+| **Lock screen** | Big clock, date, quote of the day, notifications |
+| **Security** | PIN or drawn pattern, double-tap to lock, automatic lock |
+| **Home** | Clock widget, swipeable pages, dock, add and remove apps, long-press menu |
+| **App library** | Every app in one place, uninstall and reinstall, choose an app to open at start-up |
+| **Quick settings** | Wi-Fi, Bluetooth, Do Not Disturb, dark mode, brightness |
+| **Notifications** | Banners, notification list, swipe to dismiss, mute per app, Do Not Disturb on a schedule |
+| **Gestures** | Back from the screen edges, home bar, pull-down shade |
+| **Power** | Screen timeout, battery saver, idle radios off on battery, power off, turn off when unplugged |
+
+### 🎨 Look and language
+
+| Feature | Details |
+|---|---|
+| **Themes** | Light, dark, or automatic by time of day |
+| **Wallpapers** | 8 built in, or your own picture |
+| **Style** | Accent colors, 2 icon styles, font sizes, 4 screen rotations |
+| **Text** | Arabic letters with right-to-left text, and emoji |
+
+### 🧩 Apps and games
+
+| App | What it does |
+|---|---|
+| **TonyX** | Monitor and control your Mac ([details](#tonyx-for-mac)) |
+| **Clock** | Clock and alarms with snooze |
+| **Photos** | Full-screen photo frame from the SD card |
+| **Files** | Browse storage and SD card, view text, JPEG and PNG, set a wallpaper |
+| **To-Do** | Simple task list, saved on the device |
+| **Quotes** | A quote and a word every day, favourites, or your own lists from the SD card |
+| **Settings** | Everything on this page |
+| **Games** | Snake, 2048, Tic-Tac-Toe, Breakout (10 levels), Unblock (22 levels) |
+
+### 🌐 Connections
+
+| Feature | Details |
+|---|---|
+| **Wi-Fi** | Scan, saved networks, automatic reconnect, `tonyos.local` address |
+| **Web panel** | Control the panel, send notifications, manage apps, files, photos, wallpaper, Wi-Fi and logs from a browser |
+| **HTTP API** | Send notifications and commands from your own scripts |
+| **Bluetooth remote** | Control the panel, set up Wi-Fi and send files without a network |
+| **TonyX for Mac** | Live Mac stats, AI usage, projects and media keys over encrypted Bluetooth |
+
+### 🔄 Updates and tools
+
+| Feature | Details |
+|---|---|
+| **Four ways to update** | Wi-Fi, web panel, SD card, USB |
+| **Safe updates** | Checks the file first, and goes back to the old version if the new one doesn't start |
+| **Backup** | Save and restore settings on the SD card, without passwords or tokens |
+| **Developer options** | FPS and CPU overlay, performance test, touch and screen tests, logs |
+| **Simulator** | The whole system on your Mac, no hardware needed |
 
 ### Screenshots
 
@@ -63,6 +112,7 @@ If you like it, a ⭐ helps other people find it.
 | | |
 |---|---|
 | Board | **ESP32-4848S040**, also sold as Guition or Sunton. Developed on the `C_I` version |
+| Store name | **AOKIN ESP32-S3 Development Board**, WiFi BT, 10.16 cm (4") IPS touch screen, "86 Box Central Control" |
 | Chip | ESP32-S3, 16 MB flash, 8 MB PSRAM |
 | Screen | 4" IPS, 480×480, ST7701S (RGB) |
 | Touch | GT911 capacitive |
@@ -71,7 +121,7 @@ If you like it, a ⭐ helps other people find it.
 | Storage | microSD slot |
 | Battery (optional) | 1S Li-ion / LiPo with a TP4056 charger, added by hand |
 
-**Buy it:** [Temu](https://www.temu.com/goods.html?goods_id=605957287445922) (where the development board came from) or [AliExpress](https://www.aliexpress.us/item/3256813381040386.html). Not affiliated with this project.
+**Buy it:** [AOKIN ESP32-S3 board on Temu](https://www.temu.com/goods.html?goods_id=605957287445922) (where the development board came from) or [AliExpress](https://www.aliexpress.us/item/3256813381040386.html). Not affiliated with this project.
 
 **[Full specifications, pins and battery wiring →](docs/HARDWARE.md)**
 
