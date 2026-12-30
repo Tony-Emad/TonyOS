@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>TonyX</string>
+    <key>CFBundleDisplayName</key><string>TonyX</string>
+    <key>CFBundleIdentifier</key><string>com.tonyos.tonyx</string>
+    <key>CFBundleExecutable</key><string>TonyX</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>TonyX for Mac connects to your TonyOS panel over Bluetooth to show this Mac's status on it.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>TonyX for Mac doesn't control other apps with Apple events.</string>
+    <key>NSHumanReadableCopyright</key><string>TonyOS</string>
+</dict>
+</plist>
