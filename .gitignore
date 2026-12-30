@@ -1,0 +1,11 @@
+build/
+.pio/
+.DS_Store
+*.swp
+tools/.fonts-src/
+shots/
+managed_components/
+sdkconfig.board
+sdkconfig.speaker
+__pycache__/
+sdkconfig.perf
