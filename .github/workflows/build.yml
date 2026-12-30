@@ -1,0 +1,39 @@
+# Builds the simulator and the board firmware on every push and pull request,
+# so a change that breaks either build is caught before it's flashed.
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulator:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install SDL2
+        run: brew install sdl2
+      - name: Build
+        run: make build
+
+  board:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            managed_components
+          key: pio-${{ hashFiles('platformio.ini', 'dependencies.lock', 'src/idf_component.yml') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build
+        run: pio run -e board
