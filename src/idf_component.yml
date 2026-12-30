@@ -1,0 +1,8 @@
+# Drivers from the ESP-IDF component registry (downloaded on the first `pio run`)
+dependencies:
+  idf: ">=5.3"
+  espressif/esp_lcd_st7701: "^1.1.0"             # display controller
+  espressif/esp_lcd_panel_io_additions: "^1.0.1" # 3-wire SPI for the ST7701S init commands
+  espressif/esp_lcd_touch_gt911: "^1.1.0"        # touch controller
+  joltwallet/littlefs: "^1.14.0"                 # internal data partition
+  espressif/mdns: "^1.4.0"                       # http://tonyos.local
