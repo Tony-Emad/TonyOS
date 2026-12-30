@@ -1,25 +1,39 @@
-<p align="center"><img src="assets/logo.png" width="160" alt="TonyOS logo"></p>
-<h1 align="center">TonyOS</h1>
-<p align="center">A touch operating system for the <b>ESP32-S3 4" smart panel</b> (480×480), built with <a href="https://lvgl.io">LVGL</a>.<br>
-It comes with <b>TonyX</b>, a Mac app that turns the panel into a monitor and remote for your Mac.</p>
+<p align="center"><img src="docs/images/banner.png" alt="TonyOS: a touch OS for the ESP32-S3 4 inch smart panel"></p>
 
 <p align="center">
-  <img src="docs/images/lock.png" width="24%" alt="Lock screen">
-  <img src="docs/images/home.png" width="24%" alt="Home screen">
-  <img src="docs/images/quick-settings.png" width="24%" alt="Quick settings">
-  <img src="docs/images/tonyx-glance.png" width="24%" alt="TonyX Glance">
+  <a href="https://github.com/Tony-Emad/TonyOS/actions/workflows/build.yml"><img src="https://github.com/Tony-Emad/TonyOS/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/Tony-Emad/TonyOS/stargazers"><img src="https://img.shields.io/github/stars/Tony-Emad/TonyOS?style=flat&color=ffb800" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/ESP32--S3-ESP--IDF%205.3-e7352c" alt="ESP32-S3, ESP-IDF 5.3">
+  <img src="https://img.shields.io/badge/LVGL-9.2.2-2196f3" alt="LVGL 9.2.2">
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599c" alt="C++17">
+  <img src="https://img.shields.io/badge/TonyX-macOS%2014%2B-8b5cf6" alt="TonyX for macOS 14 or later">
 </p>
 
-You don't need the hardware to try it: the same code runs in a **simulator** on macOS. All screenshots here come from the simulator, and the Mac data in them is made up.
+**TonyOS** is a touch operating system for the **ESP32-S3 4" smart panel** (ESP32-4848S040, 480×480), built with [LVGL](https://lvgl.io). It has a lock screen, home pages, an app library, notifications, quick settings, a web panel and over-the-air updates.
+
+It comes with **TonyX**, a macOS app that turns the panel into a live monitor and remote for your Mac: CPU, memory, Claude Code and Codex usage, and your dev projects.
+
+<p align="center"><img src="docs/images/demo.gif" width="400" alt="A tour of TonyOS: lock screen, home, quick settings, apps and TonyX"></p>
+
+**No hardware? No problem.** The same code runs in a [simulator on macOS](#run-the-simulator-macos). All pictures here come from the simulator, and the Mac data in them is made up.
+
+If you like it, a ⭐ helps other people find it.
+
+## Contents
 
 - [Features](#features)
 - [Hardware](#hardware)
+- [Download and flash](#download-and-flash)
 - [Run the simulator](#run-the-simulator-macos)
-- [Run on the board](#run-on-the-board)
+- [Build for the board](#build-for-the-board)
 - [TonyX for Mac](#tonyx-for-mac)
 - [Web panel, API and Bluetooth remote](#web-panel-api-and-bluetooth-remote)
 - [Project structure](#project-structure)
 - [Write an app](#write-an-app)
+- [Troubleshooting](#troubleshooting)
+- [FAQ](#faq)
+- [Contributing](#contributing)
+- [Credits](#credits)
 
 ## Features
 
@@ -31,27 +45,55 @@ You don't need the hardware to try it: the same code runs in a **simulator** on 
 - **Power:** auto sleep, battery saver, optional Li-ion battery reading.
 - **Apps:** TonyX, Clock with alarms, Photos, To-Do, Quotes, Files, Settings, Snake, 2048, Tic-Tac-Toe, Breakout, Unblock.
 
-| App library | Style | Clock | Light theme |
-|---|---|---|---|
-| ![App library](docs/images/app-library.png) | ![Wallpaper and style](docs/images/style.png) | ![Clock](docs/images/clock.png) | ![Light home screen](docs/images/home-light.png) |
+### Screenshots
 
-| Pattern lock | Quotes | Unblock | Breakout |
+| Lock screen | Home | Quick settings | App library |
 |---|---|---|---|
-| ![Pattern lock](docs/images/pattern-lock.png) | ![Quotes](docs/images/quotes.png) | ![Unblock](docs/images/game-unblock.png) | ![Breakout](docs/images/game-breakout.png) |
+| ![Lock screen](docs/images/lock.png) | ![Home screen](docs/images/home.png) | ![Quick settings](docs/images/quick-settings.png) | ![App library](docs/images/app-library.png) |
+| **Light theme** | **Settings** | **Wallpaper & style** | **Pattern lock** |
+| ![Light home screen](docs/images/home-light.png) | ![Settings](docs/images/settings-light.png) | ![Wallpaper and style](docs/images/style.png) | ![Pattern lock](docs/images/pattern-lock.png) |
+| **Clock** | **Quotes** | **Web panel** | **2048** |
+| ![Clock](docs/images/clock.png) | ![Quotes](docs/images/quotes.png) | ![Web panel page](docs/images/web-panel.png) | ![2048](docs/images/game-2048.png) |
 
 ## Hardware
 
 | | |
 |---|---|
-| Board | ESP32-4848S040 (4" 86-box panel), tested on the `C_I` version |
+| Board | **ESP32-4848S040**, also sold as Guition or Sunton. Developed on the `C_I` version |
 | Chip | ESP32-S3, 16 MB flash, 8 MB PSRAM |
 | Screen | 4" IPS, 480×480, ST7701S (RGB) |
 | Touch | GT911 capacitive |
 | Wireless | Wi-Fi and Bluetooth LE |
+| USB | USB-C with a CH340 serial chip |
 | Storage | microSD slot |
 | Battery (optional) | 1S Li-ion / LiPo with a TP4056 charger, added by hand |
 
-All pins are in [`src/hal/esp32/board.h`](src/hal/esp32/board.h), including the battery wiring. Check them against your board before you flash.
+**[Where to buy it, full specifications, pins and battery wiring →](docs/HARDWARE.md)**
+
+## Download and flash
+
+The quickest way to get TonyOS on the board. You don't need to build anything.
+
+| File | For |
+|---|---|
+| [TonyOS-0.1.15-ESP32-4848S040.bin](downloads/TonyOS-0.1.15-ESP32-4848S040.bin) | The panel: one file with everything, flashed at address `0x0` |
+| [TonyX-1.0.0.dmg](downloads/TonyX-1.0.0.dmg) | The Mac app, macOS 14 or later |
+
+> [!WARNING]
+> Flashing replaces the software on the board and its settings. To be able to go back, save a copy first:
+> `python3 -m esptool --chip esp32s3 read_flash 0 0x1000000 backup.bin`
+
+1. Connect the board to your computer with a USB **data** cable.
+2. Install the flashing tool: `pip install esptool`
+3. In the folder with the file, run:
+
+   ```sh
+   python3 -m esptool --chip esp32s3 --baud 921600 write_flash 0x0 TonyOS-0.1.15-ESP32-4848S040.bin
+   ```
+
+4. The panel restarts into TonyOS. Open **Settings → Network & internet** to join your Wi-Fi.
+
+The Mac app isn't notarized by Apple, so macOS blocks it the first time. Try to open it once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. You can also [build it yourself](#tonyx-for-mac).
 
 ## Run the simulator (macOS)
 
@@ -77,7 +119,7 @@ The mouse is your finger: click to tap, drag to swipe. Drag down from the top ed
 - Settings are saved in `~/.tonyos_sim_settings`. Delete the file to start fresh.
 - Create the folder `~/TonyOS-SD` to simulate an SD card.
 
-## Run on the board
+## Build for the board
 
 You need [PlatformIO](https://platformio.org/install/cli) (`pip install platformio`) and a USB **data** cable. The first build downloads ESP-IDF and the drivers, so it takes longer.
 
@@ -98,18 +140,29 @@ pio run                 # build only
 
 ## TonyX for Mac
 
-TonyX is a menu bar app. It connects to the panel over encrypted Bluetooth LE and shows your Mac on it.
+TonyX is a native menu bar app written in Swift. It connects to the panel over encrypted Bluetooth LE. The panel shows the **Glance**: your whole Mac on one screen. Tap a tile to open its tab.
 
 | Glance | System | AI usage |
 |---|---|---|
-| ![TonyX Glance](docs/images/tonyx-glance.png) | ![TonyX system tab](docs/images/tonyx-system.png) | ![TonyX AI tab](docs/images/tonyx-ai.png) |
+| ![TonyX Glance](docs/images/tonyx-glance.png) | ![TonyX System tab](docs/images/tonyx-system.png) | ![TonyX AI tab](docs/images/tonyx-ai.png) |
+| **Projects** | **Dev** | **Settings** |
+| ![TonyX Projects tab](docs/images/tonyx-projects.png) | ![TonyX Dev tab](docs/images/tonyx-dev.png) | ![TonyX settings](docs/images/tonyx-settings.png) |
 
-- CPU, memory, battery, disk, network and top processes
-- Claude Code and Codex usage limits
-- Start, stop and read the logs of your projects; run tests, builds and workflows
-- Media keys, lock and screenshot
+| Area | What you get |
+|---|---|
+| **Home / Glance** | CPU, memory, battery, network speed, free disk, uptime, a 2-minute graph and the front app |
+| **System** | Load per core, memory pressure, top processes by CPU and memory |
+| **AI** | Claude Code and Codex limits with reset times, tokens today, and warnings at 70, 85 and 95% |
+| **Projects** | Start, stop and restart your local servers, with port, uptime, health and logs |
+| **Dev** | Git status, test suites, builds, workflows and quick app launch |
+| **Remote** | Media keys, volume, lock and screenshot (macOS asks for permission first) |
 
-**Install** (macOS 14 or later, Swift 5.9 or later):
+**Private by design**
+- Everything stays between the Mac and the panel, over Bluetooth. There is no cloud service or account.
+- Pairing needs a 6-digit code and your approval on the panel. The key is kept in the macOS Keychain.
+- Every command is signed. The Mac only runs what you list in its own config file: the panel sends names, never commands or paths.
+
+**Install:** use the [ready disk image](#download-and-flash), or build it (macOS 14 or later, Swift 5.9 or later):
 
 ```sh
 cd companion/TonyX
@@ -127,7 +180,6 @@ For a disk image, run `scripts/make_dmg.sh`. The scripts sign with your Apple De
 
 **No panel?** Run `make sim`, turn TonyX on inside the simulator, then choose "Connect to the TonyOS simulator instead" in the Mac app's settings.
 
-The Mac only runs what you list in its own config file. The panel sends names, never commands or paths.
 More: [setup and projects](docs/tonyx/README.md) · [architecture and security](docs/tonyx/ARCHITECTURE.md) · [protocol](docs/tonyx/PROTOCOL.md)
 
 ## Web panel, API and Bluetooth remote
@@ -159,7 +211,8 @@ TonyOS/
 │   ├── apps/          # 5. the apps and their list (registry.cpp)
 │   └── fonts/         # generated fonts and icons
 ├── companion/TonyX/   # TonyX for Mac (Swift)
-├── docs/              # TonyX docs, Bluetooth remote page, images
+├── downloads/         # ready firmware and Mac app
+├── docs/              # hardware, TonyX docs, Bluetooth remote page, images
 ├── tools/             # flashing, font and icon generators, update publishing
 ├── lib/lvgl/          # LVGL 9.2.2 (git submodule)
 ├── platformio.ini     # board build
@@ -194,3 +247,49 @@ An app is a C++ function that fills a page. The page already has a title and a b
 The ready-made widgets are in [`src/ui/ui.h`](src/ui/ui.h). Two rules:
 - Only the open page exists. Don't keep pointers to its widgets, and stop your timers on `LV_EVENT_DELETE`.
 - Keep big data on the SD card (`hal::sd_read` / `hal::sd_write`) and load it in pieces.
+
+## Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| The board doesn't show up on the computer | Use a data cable, not a charge-only one. On Windows, install the CH340 driver |
+| Flashing fails or stops | Use `--baud 460800`, another cable, or another USB port |
+| The screen stays black or shows stripes | Check that your board is an ESP32-4848S040 and compare its pins with [HARDWARE.md](docs/HARDWARE.md) |
+| `tonyos.local` doesn't open | Use the same Wi-Fi as the panel, or type the address shown in the Web panel settings |
+| The web panel is locked | Set a password in Settings → Network & internet → Web panel |
+| TonyX doesn't find the panel | Turn TonyX on in the panel's TonyX settings, and allow Bluetooth for the Mac app |
+| TonyX asks to pair again and again | Forget the panel on the Mac and the Mac on the panel, then pair again |
+
+## FAQ
+
+**Which board do I need?**
+The ESP32-4848S040, often sold as an "ESP32-S3 4 inch 480×480 86-box display". Other ESP32-S3 boards need their own pins in `board.h` and probably their own display driver.
+
+**Can I try it without the board?**
+Yes, in the simulator on macOS. TonyX can connect to the simulator too.
+
+**Does TonyX work on Windows or Linux?**
+No, the companion app is for macOS only. The rest of TonyOS works without it.
+
+**Does it need the internet?**
+No. Wi-Fi is used for the web panel, the correct time, updates and emoji pictures.
+
+**Why isn't there a temperature reading in TonyX?**
+macOS has no supported public API for it.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome.
+
+- **Found a bug?** [Open an issue](https://github.com/Tony-Emad/TonyOS/issues) with your board version, the TonyOS version and the steps. Settings → System → Developer options → Logs often shows the cause.
+- **Sending code?** Check it in the simulator with `make sim` first. Every pull request builds the simulator and the firmware.
+- **Built an app or a case for the panel?** Open an issue with a picture.
+
+## Credits
+
+- [LVGL](https://lvgl.io) for graphics
+- [ESP-IDF](https://github.com/espressif/esp-idf) and [PlatformIO](https://platformio.org) for the firmware
+- [Inter](https://rsms.me/inter/), Noto Sans Arabic and [Material Symbols](https://fonts.google.com/icons) for text and icons
+- [Twemoji](https://github.com/jdecked/twemoji) for emoji
+
+Made by [Tony Emad](https://github.com/Tony-Emad).
