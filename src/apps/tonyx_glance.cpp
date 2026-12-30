@@ -350,9 +350,9 @@ std::shared_ptr<Glance> create(lv_obj_t* parent, bool full, int width, std::func
     lv_obj_t* brand = text(head, "TONYX", lv_color_hex(CYAN), FONT_LABEL);
     lv_obj_set_style_text_letter_space(brand, 2, 0);
     g->mac = text(head, "", p.text_dim, FONT_SMALL);
-    lv_label_set_long_mode(g->mac, LV_LABEL_LONG_DOT);
-    lv_obj_set_style_max_width(g->mac, width / 2, 0);
-    fill(head);
+    one_line(g->mac);
+    lv_obj_set_width(g->mac, 0);
+    lv_obj_set_flex_grow(g->mac, 1);
     g->front = ui::box(head);
     lv_obj_set_size(g->front, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     g->stale = text(head, "", lv_color_hex(AMBER), FONT_SMALL);

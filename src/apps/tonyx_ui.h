@@ -26,6 +26,9 @@ lv_obj_t* row(lv_obj_t* parent, int gap = 8);      // flex row, full width
 lv_obj_t* col(lv_obj_t* parent, int gap = 4);      // flex column, grows in a row
 lv_obj_t* caption(lv_obj_t* parent, const char* text);  // small spaced capitals
 lv_obj_t* text(lv_obj_t* parent, const std::string& s, lv_color_t color, const lv_font_t* font, bool wrap = false);
+// One line, cut with "..." only when wider than max_w. (A content-sized label
+// with LV_LABEL_LONG_DOT shrinks to just "...", so the width is set here.)
+void cut_at(lv_obj_t* label, int32_t max_w);
 lv_obj_t* dot(lv_obj_t* parent, int size, uint32_t color);
 lv_obj_t* chip(lv_obj_t* parent, const std::string& s, uint32_t color);  // tinted pill
 lv_obj_t* hbar(lv_obj_t* parent, uint32_t color, int height = 8);       // 0..1000, animated

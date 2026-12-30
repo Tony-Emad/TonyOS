@@ -250,8 +250,7 @@ void tonyx_pages::build_projects(lv_obj_t* pg) {
         lv_obj_t* head = row(card, 8);
         dot(head, 10, state_color(x.state));
         lv_obj_t* n = text(head, x.name, p.text, FONT_TITLE_S);
-        lv_label_set_long_mode(n, LV_LABEL_LONG_DOT);
-        lv_obj_set_style_max_width(n, 220, 0);
+        cut_at(n, 220);
         if (!x.kind.empty()) chip(head, x.kind, VIOLET);
         spacer(head);
         chip(head, state_text(x.state), state_color(x.state));
@@ -411,8 +410,7 @@ void job_card(lv_obj_t* parent, const tonyx::Job& j, const char* run_action, con
     lv_obj_t* head = row(card, 8);
     dot(head, 10, state_color(j.state));
     lv_obj_t* n = text(head, j.name, p.text, FONT_LABEL);
-    lv_label_set_long_mode(n, LV_LABEL_LONG_DOT);
-    lv_obj_set_style_max_width(n, 200, 0);
+    cut_at(n, 200);
     spacer(head);
     chip(head, state_text(j.state), state_color(j.state));
     std::string facts;

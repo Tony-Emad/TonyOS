@@ -67,6 +67,15 @@ lv_obj_t* text(lv_obj_t* parent, const std::string& s, lv_color_t color, const l
     return l;
 }
 
+void cut_at(lv_obj_t* label, int32_t max_w) {
+    const lv_font_t* font = lv_obj_get_style_text_font(label, LV_PART_MAIN);
+    lv_point_t size;
+    lv_text_get_size(&size, lv_label_get_text(label), font, lv_obj_get_style_text_letter_space(label, LV_PART_MAIN), 0,
+                     LV_COORD_MAX, LV_TEXT_FLAG_NONE);
+    lv_obj_set_size(label, std::min<int32_t>(size.x + 1, max_w), lv_font_get_line_height(font));
+    lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
+}
+
 lv_obj_t* dot(lv_obj_t* parent, int size, uint32_t color) {
     lv_obj_t* d = ui::box(parent);
     lv_obj_set_size(d, size, size);
