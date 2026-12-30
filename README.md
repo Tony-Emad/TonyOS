@@ -36,7 +36,7 @@ If you like it, a ⭐ helps other people find it.
 - [Write an app](#write-an-app)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
-- [Contributing](#contributing)
+- [Feedback, bug reports & discussions](#feedback-bug-reports--discussions)
 - [Credits](#credits)
 - [License](#license)
 
@@ -345,14 +345,17 @@ No. Wi-Fi is used for the web panel, the correct time, updates and emoji picture
 **Why isn't there a temperature reading in TonyX?**
 macOS has no supported public API for it.
 
-## Contributing
+## Feedback, Bug Reports & Discussions
 
-Bug reports, ideas and pull requests are welcome.
+Have an ESP32-4848S040 board, a bug to report, a feature idea, or just want to chat about TonyOS & TonyX? I'd love to hear from you.
 
-- **Found a bug?** [Open an issue](https://github.com/Tony-Emad/TonyOS/issues) with your board version, the TonyOS version and the steps. Settings → System → Developer options → Logs often shows the cause.
-- **Sending code?** Check it in the simulator with `make sim` first. Every pull request builds the simulator and the firmware.
-- **Read first:** [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Security problems go to [SECURITY.md](SECURITY.md).
-- **Built an app or a case for the panel?** Open an issue with a picture.
+- **🐛 Found a bug?** [Report a bug](https://github.com/Tony-Emad/TonyOS/issues/new?template=bug.yml) with your board revision, TonyOS version, and steps to reproduce (`Settings → System → Developer options → Logs` often shows the cause).
+- **💡 Have an idea or feature request?** [Suggest an idea](https://github.com/Tony-Emad/TonyOS/issues/new?template=idea.yml).
+- **💬 Questions, comments, or show off your build?** [Join GitHub Discussions](https://github.com/Tony-Emad/TonyOS/discussions) — great for Q&A, board revisions, custom cases, and general feedback.
+- **🔧 Sending code (PR)?** Test it in the simulator with `make sim` first (every PR runs CI for the simulator, ESP32 firmware, and TonyX). Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+- **🔒 Security issue?** Report it privately via [SECURITY.md](SECURITY.md).
+
+If TonyOS is useful to you, consider giving it a ⭐ so more ESP32 and macOS builders can find it.
 
 ## Credits
 

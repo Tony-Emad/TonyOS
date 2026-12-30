@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Questions, comments & discussions
+    url: https://github.com/Tony-Emad/TonyOS/discussions
+    about: Ask a question, leave feedback, discuss ideas, or share your build with Tony and the community.
   - name: Security problem
     url: https://github.com/Tony-Emad/TonyOS/security/advisories/new
     about: Report it privately, not in a public issue.
