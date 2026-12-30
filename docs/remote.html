@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- TonyOS Bluetooth remote (Web Bluetooth: Chrome / Edge on Android, Windows, macOS, ChromeOS;
+     on iPhone / iPad the Bluefy browser app, since Safari has no Web Bluetooth).
+     Web Bluetooth only works on https:// or a local file, so open this file directly
+     (double-click it on a computer) or put it on any HTTPS static host. The device's own
+     web panel (http://tonyos.local) can't serve it: plain http isn't allowed to use Bluetooth. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TonyOS Remote</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--text:#1b1c20;--dim:#5d6170;--line:#dfe1e8;--accent:#3f6fd8;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#1c1e23;--text:#e6e7ec;--dim:#9aa0ad;--line:#2c2f36;--accent:#8fb0ff;--on:#0d1a3a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:560px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 12px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:0 0 10px}
+.btn{border:0;border-radius:20px;padding:10px 16px;background:var(--accent);color:var(--on);font:inherit;cursor:pointer}
+.btn.alt{background:var(--line);color:var(--text)}.btns{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+label{display:block;margin:10px 0 4px;color:var(--dim);font-size:13px}.msg{margin-top:8px;color:var(--dim);font-size:13px}
+.off{opacity:.45;pointer-events:none}
+.file{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.file:first-child{border-top:0}
+.file span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file small{color:var(--dim)}
+.file button{padding:6px 12px}.path{color:var(--dim);font-size:13px;margin:8px 0}
+progress{width:100%;margin-top:8px}
+</style></head><body><main>
+<h1>TonyOS Remote</h1>
+<div class="card"><h2>Connection</h2>
+ <p class="msg" id="state">Turn on Bluetooth on TonyOS (Settings > Connected devices), then connect. The first time, type the 6-digit code TonyOS shows.</p>
+ <div class="btns"><button class="btn" id="connect">Connect</button><button class="btn alt" id="disconnect">Disconnect</button></div></div>
+<div id="controls" class="off">
+ <div class="card"><h2>Control</h2><div class="btns">
+  <button class="btn alt" onclick="send({cmd:'home'})">Home</button><button class="btn alt" onclick="send({cmd:'back'})">Back</button>
+  <button class="btn alt" onclick="send({cmd:'lock'})">Lock</button><button class="btn alt" onclick="send({cmd:'wake'})">Wake</button></div>
+  <label>Brightness</label><input type="range" min="5" max="100" value="80" onchange="send({cmd:'brightness',value:+this.value})">
+  <label>Theme</label><div class="btns"><button class="btn alt" onclick="send({cmd:'theme',value:'light'})">Light</button>
+  <button class="btn alt" onclick="send({cmd:'theme',value:'dark'})">Dark</button><button class="btn alt" onclick="send({cmd:'theme',value:'auto'})">Auto</button></div>
+  <label>Do Not Disturb</label><div class="btns"><button class="btn alt" onclick="send({cmd:'dnd',value:true})">On</button><button class="btn alt" onclick="send({cmd:'dnd',value:false})">Off</button></div>
+  <label>Open app</label><div class="btns"><select id="app"></select><button class="btn alt" onclick="send({cmd:'open',app:document.getElementById('app').value})">Open</button></div></div>
+ <div class="card"><h2>Notification</h2><label>Title</label><input id="title" maxlength="80"><label>Text</label><textarea id="body" rows="2" maxlength="400"></textarea>
+  <div class="btns" style="margin-top:10px"><button class="btn" onclick="send({cmd:'notify',title:v('title'),body:v('body'),app:'Phone',icon:'phone'})">Send</button></div></div>
+ <div class="card"><h2>Files</h2>
+  <div class="btns"><select id="root" style="width:auto"><option value="sd">SD card</option><option value="flash">Internal storage</option></select>
+  <button class="btn alt" onclick="up()">Up</button><button class="btn alt" onclick="list()">Refresh</button></div>
+  <div class="path" id="path">/</div><div id="files"></div>
+  <label>Send a file to this folder (up to 2 MB)</label><input type="file" id="pick">
+  <div class="btns" style="margin-top:10px"><button class="btn" onclick="upload()">Send to TonyOS</button></div>
+  <progress id="prog" max="100" value="0" hidden></progress><p class="msg" id="fmsg"></p></div>
+ <div class="card"><h2>Wi-Fi setup</h2><label>Network name</label><input id="ssid"><label>Password</label><input id="pw" type="password">
+  <div class="btns" style="margin-top:10px"><button class="btn" onclick="send({cmd:'wifi',ssid:v('ssid'),password:v('pw')})">Connect TonyOS to this network</button></div></div>
+</div>
+<p class="msg" id="reply"></p>
+</main><script>
+const SERVICE='7a6f0001-5e1f-4b3a-9a7c-546f6e794f53',COMMAND='7a6f0002-5e1f-4b3a-9a7c-546f6e794f53',DATA='7a6f0003-5e1f-4b3a-9a7c-546f6e794f53';
+let device=null,chr=null,dataChr=null,queue=Promise.resolve();
+const $=id=>document.getElementById(id),v=id=>$(id).value;
+function state(t){$('state').textContent=t}
+function connected(on){$('controls').classList.toggle('off',!on)}
+async function connect(){
+ if(!navigator.bluetooth){state('This browser has no Web Bluetooth. Use Chrome or Edge (Android, computer) or the Bluefy app (iPhone), from a file or an https:// address.');return}
+ try{device=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}]});
+  device.addEventListener('gattserverdisconnected',()=>{connected(false);state('Disconnected');incoming=null;pending.splice(0).forEach(p=>p.reject(new Error('disconnected')))});
+  state('Connecting to '+device.name+'...');
+  const server=await device.gatt.connect(),svc=await server.getPrimaryService(SERVICE);chr=await svc.getCharacteristic(COMMAND);
+  await chr.startNotifications();  // needs pairing: TonyOS shows the code now (first time only)
+  const dec=new TextDecoder();  // one decoder: a letter can be split across pieces
+  chr.addEventListener('characteristicvaluechanged',e=>onPiece(dec.decode(e.target.value,{stream:true})));
+  dataChr=await svc.getCharacteristic(DATA);await dataChr.startNotifications();
+  dataChr.addEventListener('characteristicvaluechanged',e=>onData(new Uint8Array(e.target.value.buffer.slice(e.target.value.byteOffset,e.target.value.byteOffset+e.target.value.byteLength))));
+  connected(true);state('Connected to '+device.name);
+  const r=await request({cmd:'apps'});if(r.apps)$('app').innerHTML=r.apps.map(a=>`<option>${esc(a)}</option>`).join('');
+  list();
+ }catch(e){state('Not connected: '+e.message)}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Long replies come in several notifications: join them until the JSON is whole
+let text='';const pending=[];
+function onPiece(t){text+=t;let r;try{r=JSON.parse(text)}catch(e){if(text[0]!=='{')text='';return}text='';
+ if(r.event==='file'){startIncoming(r.name,r.size);return}
+ if(r.event==='put_done'){putDone&&putDone(r);return}
+ const p=pending.shift();if(p)p.resolve(r);else $('reply').textContent=r.ok?'Done':'TonyOS: '+(r.error||'')}
+// One write at a time: GATT can't overlap operations
+// fast: no answer per write, if TonyOS offers it (older pairings may still show the old list)
+function write(c,bytes,fast){return queue=queue.then(()=>fast&&c.properties.writeWithoutResponse?c.writeValueWithoutResponse(bytes):c.writeValueWithResponse(bytes))}
+function request(o){return new Promise((resolve,reject)=>{pending.push({resolve,reject});
+ write(chr,new TextEncoder().encode(JSON.stringify(o))).catch(e=>{pending.pop();reject(e)})})}
+function send(o){if(!chr)return;request(o).then(r=>{$('reply').textContent=r.ok?'Done':'TonyOS: '+(r.error||'')}).catch(e=>{$('reply').textContent=e.message})}
+
+// ---- Files ----
+let cwd='';
+function fmsg(t){$('fmsg').textContent=t}
+function progress(p){$('prog').hidden=p<0;$('prog').value=Math.max(0,p)}
+function size(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B'}
+async function list(){if(!chr)return;$('path').textContent='/'+cwd;
+ const r=await request({cmd:'files',root:v('root'),path:cwd});
+ if(!r.ok){$('files').innerHTML='';fmsg('TonyOS: '+r.error);return}fmsg('');
+ $('files').innerHTML=r.files.length?r.files.map((f,i)=>`<div class="file"><span>${f.dir?'📁 ':''}${esc(f.name)}</span><small>${f.dir?'':size(f.size)}</small><button class="btn alt" data-i="${i}">${f.dir?'Open':'Download'}</button></div>`).join(''):'<p class="msg">Empty folder</p>';
+ $('files').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=r.files[b.dataset.i];if(f.dir){cwd=(cwd?cwd+'/':'')+f.name;list()}else download(f.name)})}
+function up(){cwd=cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'';list()}
+$('root').onchange=()=>{cwd='';list()};
+// Board -> here: a header (reply or event) with the size, then the bytes on the data characteristic
+let incoming=null;
+function startIncoming(name,total){incoming={name,total,got:0,parts:[]};fmsg('Receiving '+name+'...');progress(0);if(!total)finishIncoming()}
+function onData(bytes){if(!incoming)return;incoming.parts.push(bytes);incoming.got+=bytes.length;
+ progress(incoming.got*100/incoming.total);if(incoming.got>=incoming.total)finishIncoming()}
+function finishIncoming(){const f=incoming;incoming=null;progress(-1);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(f.parts));a.download=f.name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);fmsg('Received '+f.name+' ('+size(f.total)+')')}
+async function download(name){const path=(cwd?cwd+'/':'')+name;
+ incoming={name,total:Infinity,got:0,parts:[]};  // bytes may arrive right behind the reply
+ const r=await request({cmd:'get',root:v('root'),path});
+ if(!r.ok){incoming=null;fmsg('TonyOS: '+r.error);return}
+ incoming.total=r.size;fmsg('Receiving '+name+'...');progress(incoming.got*100/r.size);if(incoming.got>=r.size)finishIncoming()}
+// Here -> board
+let putDone=null;
+async function upload(){const file=$('pick').files[0];if(!file||!chr){fmsg('Choose a file first');return}
+ if(file.size>2*1024*1024){fmsg('Files up to 2 MB over Bluetooth');return}
+ const path=(cwd?cwd+'/':'')+file.name,bytes=new Uint8Array(await file.arrayBuffer());
+ const r=await request({cmd:'put',root:v('root'),path,size:bytes.length});
+ if(!r.ok){fmsg('TonyOS: '+r.error);return}
+ const done=new Promise(res=>putDone=res);fmsg('Sending '+file.name+'...');progress(0);
+ // Most chunks without an answer (much faster); every 8th waits for one so nothing piles up
+ try{for(let i=0,n=0;i<bytes.length;i+=500,n++){const last=i+500>=bytes.length;
+  const w=write(dataChr,bytes.slice(i,i+500),!last&&n%8!==7);if(last||n%8===7){await w;progress((i+500)*100/bytes.length)}}}
+ catch(e){progress(-1);fmsg('Stopped: '+e.message);return}
+ const d=await done;putDone=null;progress(-1);fmsg(d.ok?'Saved '+d.path:'TonyOS couldn\'t save the file');list()}
+
+$('connect').onclick=connect;$('disconnect').onclick=()=>{if(device&&device.gatt.connected)device.gatt.disconnect()};
+</script></body></html>
