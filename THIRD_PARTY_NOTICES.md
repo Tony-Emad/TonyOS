@@ -1,6 +1,6 @@
 # Third-party notices
 
-TonyOS itself is under the [MIT License](LICENSE). It uses the work below, which keeps its own license.
+TonyOS and TonyX are Copyright © 2026 Tony Emad, under the [MIT License](LICENSE). Their names and logos (`assets/`, the app icons made from them) are not covered by that license. It uses the work below, which keeps its own license.
 
 | Project | Used for | License |
 |---|---|---|

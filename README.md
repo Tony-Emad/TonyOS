@@ -71,7 +71,9 @@ If you like it, a ⭐ helps other people find it.
 | Storage | microSD slot |
 | Battery (optional) | 1S Li-ion / LiPo with a TP4056 charger, added by hand |
 
-**[Where to buy it, full specifications, pins and battery wiring →](docs/HARDWARE.md)**
+**Buy it:** [Temu](https://www.temu.com/goods.html?goods_id=605957287445922) (where the development board came from) or [AliExpress](https://www.aliexpress.us/item/3256813381040386.html). Not affiliated with this project.
+
+**[Full specifications, pins and battery wiring →](docs/HARDWARE.md)**
 
 ## Download and flash
 
@@ -299,6 +301,8 @@ All licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-[MIT](LICENSE): use it, change it and share it, also in commercial projects. Just keep the copyright notice.
+**Copyright © 2026 [Tony Emad](https://github.com/Tony-Emad).** TonyOS and TonyX were created by Tony Emad, who owns the copyright.
 
-Made by [Tony Emad](https://github.com/Tony-Emad).
+The code is open source under the [MIT License](LICENSE). You can use it, change it and share it, also in commercial projects, **as long as you keep the copyright notice and the license text**.
+
+The names **TonyOS** and **TonyX** and their logos are not part of the MIT License. If you publish your own version, give it another name and logo, and say it is based on TonyOS.

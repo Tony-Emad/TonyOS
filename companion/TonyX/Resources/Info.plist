@@ -16,6 +16,6 @@
     <string>TonyX for Mac connects to your TonyOS panel over Bluetooth to show this Mac's status on it.</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>TonyX for Mac doesn't control other apps with Apple events.</string>
-    <key>NSHumanReadableCopyright</key><string>TonyOS</string>
+    <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Tony Emad. MIT License.</string>
 </dict>
 </plist>

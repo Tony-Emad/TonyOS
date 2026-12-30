@@ -19,6 +19,7 @@ TonyOS runs on the **ESP32-4848S040**, a 4" ESP32-S3 touch panel in an 86 mm wal
 
 Search for **ESP32-4848S040** or **ESP32-4848S040C_I** on AliExpress, Temu, Amazon or eBay. Check for **ESP32-S3, 480x480, 16 MB flash, 8 MB PSRAM and capacitive touch** before you buy.
 
+- [The listing on Temu](https://www.temu.com/goods.html?goods_id=605957287445922) the development board was bought from
 - [Example listing on AliExpress](https://www.aliexpress.us/item/3256813381040386.html)
 - [ESPHome device page](https://devices.esphome.io/devices/guition-esp32-s3-4848s040): photos and pins
 - [Board overview by atomic14](https://www.atomic14.com/esp32/boards/guition-4848s040/)
