@@ -10,6 +10,7 @@ APP="build/TonyX.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/TonyX" "$APP/Contents/MacOS/TonyX"
+strip -S -x "$APP/Contents/MacOS/TonyX"  # debug symbols hold the builder's home folder path
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # A real identity keeps Keychain access and macOS permissions across rebuilds; ad-hoc otherwise
