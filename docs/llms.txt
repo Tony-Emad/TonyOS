@@ -1,0 +1,35 @@
+# TonyOS
+
+> Open-source touch operating system for the ESP32-S3 4" 480×480 86-box smart panel (ESP32-4848S040 / Guition / Sunton / AOKIN), built with ESP-IDF 5.3 and LVGL 9.2.2, paired with TonyX — a native macOS menu-bar companion app that displays live Mac stats, Claude Code and Codex usage/limits, and local dev projects over encrypted Bluetooth LE.
+
+## Supported Hardware
+
+- **Board models:** `ESP32-4848S040`, `ESP32-4848S040C_I`, `ESP32-S3-4848S040`
+- **Common retail / store names:**
+  - Guition ESP32-S3-4848S040 (4" 480×480 smart display)
+  - Sunton ESP32-4848S040 (4" 86-box panel)
+  - AOKIN ESP32-S3 Development Board Wifi BT 10.16 cm IPS Touch Screen for Arduino LVGL IOT ESP32 86 Box Central Control
+- **Specifications:** ESP32-S3 dual-core, 16 MB QIO Flash, 8 MB octal PSRAM, 4.0" 480×480 IPS RGB565 (ST7701S), GT911 capacitive touch (I2C), Wi-Fi + Bluetooth LE, USB-C (CH340), microSD (SPI), optional 1S Li-ion battery + TP4056 via GPIO 1/2 voltage divider.
+
+## Quick Links
+
+- [Repository](https://github.com/Tony-Emad/TonyOS): Main source code, releases, and issue tracker
+- [Web Flasher & Live Tools](https://tony-emad.github.io/TonyOS/): 1-click browser flashing (ESP Web Tools) and live Web Bluetooth remote
+- [Web Bluetooth Remote](https://tony-emad.github.io/TonyOS/remote.html): Control TonyOS, configure Wi-Fi, and send files over BLE from Chrome/Bluefy
+- [Latest Release](https://github.com/Tony-Emad/TonyOS/releases/latest): Prebuilt `TonyOS-*-ESP32-4848S040.bin` full flash image and `TonyX-*.dmg` macOS app
+
+## Documentation
+
+- [README.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/README.md): Features, hardware summary, flashing instructions, macOS simulator, building from source, TonyX, HTTP API, writing apps, and troubleshooting
+- [docs/HARDWARE.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/docs/HARDWARE.md): Full specifications, GPIO pinout (`src/hal/esp32/board.h`), store links, optional battery divider wiring, and speaker vs relay 0-ohm links
+- [docs/tonyx/README.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/docs/tonyx/README.md): TonyX macOS companion setup, BLE pairing, Claude Code & Codex usage tracking, and project registration
+- [docs/tonyx/ARCHITECTURE.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/docs/tonyx/ARCHITECTURE.md): TonyX security model, encrypted BLE bond, Keychain/NVS keys, and signed command execution
+- [docs/tonyx/PROTOCOL.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/docs/tonyx/PROTOCOL.md): Binary BLE GATT protocol between TonyOS and TonyX
+- [AGENTS.md](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/AGENTS.md): Architecture layers, build/test commands, and conventions for AI coding agents
+
+## Key Source Files
+
+- [src/config.h](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/src/config.h): OS name, version, OTA manifest repo, hostname, and partition layout
+- [src/hal/esp32/board.h](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/src/hal/esp32/board.h): Confirmed GPIO pin map for ESP32-4848S040C_I
+- [src/shell/web.h](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/src/shell/web.h): HTTP API endpoints (`/api/status`, `/api/notify`, `/api/settings`, `/api/command`, `/api/update`, `/api/files`, `/api/apps`, `/ws`)
+- [src/apps/registry.cpp](https://raw.githubusercontent.com/Tony-Emad/TonyOS/main/src/apps/registry.cpp): Built-in app registry (TonyX, Clock, Photos, Files, To-Do, Quotes, Settings, Snake, 2048, Tic-Tac-Toe, Breakout, Unblock)

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TonyOS — Web Flasher &amp; Tools for ESP32-4848S040</title>
+  <meta name="description" content="Install TonyOS v0.1.15 directly from your browser onto the ESP32-S3 4-inch 480x480 86-box smart panel (ESP32-4848S040 / Guition / Sunton / AOKIN).">
+  <meta property="og:title" content="TonyOS — Web Flasher &amp; Tools">
+  <meta property="og:description" content="1-click browser installer and Bluetooth remote for TonyOS on the ESP32-S3 4-inch 480x480 smart panel (ESP32-4848S040).">
+  <meta property="og:image" content="https://tony-emad.github.io/TonyOS/images/banner.png">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --border: #23293a;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .banner {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+    .flash-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 12px;
+    }
+    esp-web-install-button {
+      --esp-tools-button-color: var(--accent);
+      --esp-tools-button-text-color: #ffffff;
+      --esp-tools-button-border-radius: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a2030;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: #222a3f;
+      border-color: #35415e;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .mini {
+      background: #0f131d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .mini p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    code {
+      background: #1d2333;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: #dce6ff;
+    }
+    a { color: #60a5fa; }
+    .demo {
+      display: block;
+      margin: 20px auto 0;
+      max-width: 340px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="banner" src="images/banner.png" alt="TonyOS banner">
+    <h1>TonyOS v0.1.15 — Web Flasher</h1>
+    <p class="sub">
+      Touch OS for the <strong>ESP32-S3 4" 480×480 86-box smart panel</strong> (<code>ESP32-4848S040</code> / <code>ESP32-4848S040C_I</code> — Guition, Sunton, AOKIN), built with LVGL &amp; ESP-IDF.
+    </p>
+
+    <div class="card">
+      <h2>1-Click Browser Install (No Python or esptool needed)</h2>
+      <p style="margin:0;color:var(--muted);">
+        Connect your <strong>ESP32-4848S040</strong> board with a USB <strong>data</strong> cable and click below using <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on desktop.
+      </p>
+      <div class="flash-row">
+        <esp-web-install-button manifest="./manifest.json">
+          <button slot="activate" class="btn btn-primary" style="cursor:pointer;">Install TonyOS v0.1.15</button>
+          <span slot="unsupported" style="color:var(--warn-text);">Open this page in Chrome or Edge on desktop to flash via USB.</span>
+          <span slot="not-allowed" style="color:var(--warn-text);">Web Serial requires HTTPS.</span>
+        </esp-web-install-button>
+        <a class="btn" href="https://github.com/Tony-Emad/TonyOS/releases/latest">Download .bin / TonyX.dmg</a>
+        <a class="btn" href="https://github.com/Tony-Emad/TonyOS">GitHub Repo</a>
+      </div>
+      <div class="warn">
+        <strong>Note:</strong> Flashing replaces the firmware and settings on the board. On Windows, install the CH340 USB-serial driver first if the port doesn't appear. After reboot, open <strong>Settings → Network &amp; internet</strong> to join Wi-Fi.
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="mini">
+        <h3>Web Bluetooth Remote</h3>
+        <p>Control TonyOS, configure Wi-Fi, and send files directly over Bluetooth LE without a network.</p>
+        <a class="btn" href="./remote.html">Open Remote →</a>
+      </div>
+      <div class="mini">
+        <h3>TonyX for macOS</h3>
+        <p>Native menu-bar app showing live Mac stats, Claude Code &amp; Codex limits, and dev projects on the panel.</p>
+        <a class="btn" href="https://github.com/Tony-Emad/TonyOS/releases/download/v0.1.15/TonyX-1.0.0.dmg">Download TonyX 1.0.0</a>
+      </div>
+      <div class="mini">
+        <h3>Hardware &amp; Pinout</h3>
+        <p>Full specs, GPIO map, optional 1S battery wiring, speaker 0-ohm links, and store listings.</p>
+        <a class="btn" href="https://github.com/Tony-Emad/TonyOS/blob/main/docs/HARDWARE.md">Hardware Guide →</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2>Supported Board</h2>
+      <ul>
+        <li><strong>Models:</strong> <code>ESP32-4848S040</code>, <code>ESP32-4848S040C_I</code>, <code>ESP32-S3-4848S040</code></li>
+        <li><strong>Retail names:</strong> Guition 4" 480×480, Sunton 4" 86-Box, <em>AOKIN ESP32-S3 Development Board Wifi BT 10.16 cm IPS Touch Screen for Arduino LVGL IOT ESP32 86 Box Central Control</em></li>
+        <li><strong>Specs:</strong> ESP32-S3, 16 MB Flash, 8 MB octal PSRAM, 4.0" 480×480 IPS (ST7701S), GT911 capacitive touch, USB-C (CH340), microSD</li>
+      </ul>
+      <img class="demo" src="images/demo.gif" alt="TonyOS demo">
+    </div>
+
+    <footer>
+      MIT License · Copyright © 2026 <a href="https://github.com/Tony-Emad">Tony Emad</a> ·
+      <a href="https://github.com/Tony-Emad/TonyOS">Source</a> ·
+      <a href="./llms.txt">llms.txt</a>
+    </footer>
+  </div>
+</body>
+</html>

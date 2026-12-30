@@ -1,0 +1,7 @@
+{
+  "version": "0.1.15",
+  "file": "ota/tonyos.bin.gz",
+  "size": 1691888,
+  "sha256": "74791a931b9da40aeb2a13c15a4954e472191bd53c313e265c7264033d1103f9",
+  "notes": "First public release."
+}

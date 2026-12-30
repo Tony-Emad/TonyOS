@@ -37,3 +37,16 @@ jobs:
         run: pip install platformio
       - name: Build
         run: pio run -e board
+
+  tonyx:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: companion/TonyX
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test TonyX
+        run: swift test
+      - name: Build TonyX
+        run: swift build
+

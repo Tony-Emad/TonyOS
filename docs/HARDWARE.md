@@ -1,6 +1,15 @@
 # Hardware
 
-TonyOS runs on the **ESP32-4848S040**, a 4" ESP32-S3 touch panel in an 86 mm wall-box format. It is sold under the Guition and Sunton names, among others. TonyOS is developed on the `ESP32-4848S040C_I` version.
+TonyOS runs on the **ESP32-4848S040**, a 4.0" (10.16 cm) ESP32-S3 480×480 IPS touch panel in an 86 mm wall-box format. TonyOS is developed and tested on the **`ESP32-4848S040C_I`** revision.
+
+## Supported Names & Aliases
+
+This board is sold under several names across marketplaces. They share the same ESP32-S3 + ST7701S + GT911 hardware when the specs below match:
+
+- **`ESP32-4848S040`** / **`ESP32-4848S040C_I`** / **`ESP32-S3-4848S040`**
+- **Guition ESP32-S3-4848S040** (4" 480×480 smart display)
+- **Sunton ESP32-4848S040** (4" 86-box central control panel)
+- **AOKIN ESP32-S3 Development Board Wifi BT 10.16 cm IPS Touch Screen for Arduino LVGL IOT ESP32 86 Box Central Control**
 
 ## Specifications
 
@@ -57,6 +66,12 @@ BAT+ -- 100k --+-- 100k -- GND
 ```
 
 Connect the charger's `CHRG` output to GPIO 2 to show the charging icon. Never connect the cell to a GPIO without the divider: a full cell is 4.2 V and the pin takes 3.3 V at most.
+
+## USB & Power
+
+- Connect the board via a **USB-C data cable** (charge-only cables will power the screen but will not expose a serial port).
+- The board uses a **CH340** USB-to-serial chip. On macOS it shows up as `/dev/cu.usbserial-*`; on Windows, install the CH340 driver if no COM port appears.
+- The 4" IPS backlight + Wi-Fi radio can draw short current spikes. If the panel flickers, reboots, or fails to flash, plug it into a direct USB 3.0 port or a stable 5 V / 1 A+ power supply.
 
 ## Speaker
 

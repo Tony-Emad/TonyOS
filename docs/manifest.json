@@ -1,0 +1,17 @@
+{
+  "name": "TonyOS",
+  "version": "0.1.15",
+  "home_assistant_domain": "tonyos",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/TonyOS-0.1.15-ESP32-4848S040.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

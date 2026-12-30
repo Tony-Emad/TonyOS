@@ -11,9 +11,11 @@
   <img src="https://img.shields.io/badge/TonyX-macOS%2014%2B-8b5cf6" alt="TonyX for macOS 14 or later">
 </p>
 
-**TonyOS** is a touch operating system for the **ESP32-S3 4" smart panel** (ESP32-4848S040, 480×480), built with [LVGL](https://lvgl.io). It has a lock screen, home pages, an app library, notifications, quick settings, a web panel and over-the-air updates.
+**TonyOS** is a touch operating system for the **ESP32-S3 4" 480×480 86-box smart panel** (`ESP32-4848S040` / `ESP32-4848S040C_I` / `ESP32-S3-4848S040` — sold as **Guition**, **Sunton**, or **AOKIN ESP32-S3 Development Board Wifi BT 10.16 cm IPS Touch Screen for Arduino LVGL IOT ESP32 86 Box Central Control**), built with [LVGL](https://lvgl.io) and ESP-IDF. It has a lock screen, home pages, an app library, notifications, quick settings, a web panel and over-the-air updates.
 
 It comes with **TonyX**, a macOS app that turns the panel into a live monitor and remote for your Mac: CPU, memory, Claude Code and Codex usage, and your dev projects.
+
+**[⚡ 1-Click Web Flasher](https://tony-emad.github.io/TonyOS/)** · **[📡 Web Bluetooth Remote](https://tony-emad.github.io/TonyOS/remote.html)** · **[📦 Latest Release](https://github.com/Tony-Emad/TonyOS/releases/latest)** · **[🔧 Hardware & Pinout](docs/HARDWARE.md)**
 
 <p align="center"><img src="docs/images/demo.gif" width="400" alt="A tour of TonyOS: lock screen, home, quick settings, apps and TonyX"></p>
 
@@ -111,15 +113,16 @@ If you like it, a ⭐ helps other people find it.
 
 | | |
 |---|---|
-| Board | **ESP32-4848S040**, also sold as Guition or Sunton. Developed on the `C_I` version |
-| Store name | **AOKIN ESP32-S3 Development Board**, WiFi BT, 10.16 cm (4") IPS touch screen, "86 Box Central Control" |
-| Chip | ESP32-S3, 16 MB flash, 8 MB PSRAM |
-| Screen | 4" IPS, 480×480, ST7701S (RGB) |
-| Touch | GT911 capacitive |
-| Wireless | Wi-Fi and Bluetooth LE |
-| USB | USB-C with a CH340 serial chip |
-| Storage | microSD slot |
-| Battery (optional) | 1S Li-ion / LiPo with a TP4056 charger, added by hand |
+| Board models | **ESP32-4848S040** / **ESP32-4848S040C_I** / **ESP32-S3-4848S040** (Guition / Sunton 4" 86-box panel). Developed on `ESP32-4848S040C_I` |
+| Exact store name | **AOKIN ESP32-S3 Development Board Wifi BT 10.16 cm IPS Touch Screen for Arduino LVGL IOT ESP32 86 Box Central Control** |
+| Chip | ESP32-S3, 16 MB QIO flash, 8 MB octal PSRAM (N16R8) |
+| Screen | 4.0" (10.16 cm) IPS, 480×480, ST7701S (RGB565) |
+| Touch | GT911 capacitive (I2C) |
+| Wireless | Wi-Fi 2.4 GHz and Bluetooth LE |
+| USB & power | USB-C with a CH340 serial chip (use a data cable and stable 5 V power) |
+| Storage | microSD slot (SPI) |
+| Audio / relays | NS4168 amplifier or relays selected by 0-ohm links on the PCB |
+| Battery (optional) | 1S Li-ion / LiPo with a TP4056 charger + 100k/100k voltage divider on GPIO 1/2 |
 
 **Buy it:** [AOKIN ESP32-S3 board on Temu](https://www.temu.com/goods.html?goods_id=605957287445922) (where the development board came from) or [AliExpress](https://www.aliexpress.us/item/3256813381040386.html). Not affiliated with this project.
 
@@ -128,6 +131,14 @@ If you like it, a ⭐ helps other people find it.
 ## Download and flash
 
 The quickest way to get TonyOS on the board. You don't need to build anything. All versions are on the [Releases page](https://github.com/Tony-Emad/TonyOS/releases).
+
+### Option A: 1-Click Web Flasher (easiest — Chrome / Edge)
+
+1. Connect the board to your computer with a USB **data** cable.
+2. Open the **[TonyOS Web Flasher](https://tony-emad.github.io/TonyOS/)** in Chrome or Edge and click **Install TonyOS**.
+3. The panel restarts into TonyOS. Open **Settings → Network & internet** to join your Wi-Fi.
+
+### Option B: Command line (`esptool`)
 
 | File | For |
 |---|---|
@@ -251,7 +262,7 @@ curl -X POST http://tonyos.local/api/notify \
 
 The full list of endpoints is at the top of [`src/shell/web.h`](src/shell/web.h).
 
-**Bluetooth remote:** open [`docs/remote.html`](docs/remote.html) in Chrome on a computer or Android, or in Bluefy on iPhone. It works without Wi-Fi.
+**Bluetooth remote:** open the live **[Web Bluetooth Remote](https://tony-emad.github.io/TonyOS/remote.html)** (source: [`docs/remote.html`](docs/remote.html)) in Chrome on a computer or Android, or in Bluefy on iPhone. It works without Wi-Fi.
 
 ## Project structure
 
@@ -266,9 +277,12 @@ TonyOS/
 │   ├── apps/          # 5. the apps and their list (registry.cpp)
 │   └── fonts/         # generated fonts and icons
 ├── companion/TonyX/   # TonyX for Mac (Swift)
-├── docs/              # hardware, TonyX docs, Bluetooth remote page, images
+├── docs/              # hardware, TonyX docs, Web Flasher, Bluetooth remote, images
+├── ota/               # Wi-Fi OTA update manifest (ota.json) and compressed image
 ├── tools/             # flashing, font and icon generators, update publishing
 ├── lib/lvgl/          # LVGL 9.2.2 (git submodule)
+├── AGENTS.md          # architecture & build guide for AI coding agents
+├── llms.txt           # machine-readable project index for AI agents & LLMs
 ├── platformio.ini     # board build
 └── CMakeLists.txt     # simulator build
 ```
