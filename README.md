@@ -17,6 +17,8 @@ It comes with **TonyX**, a macOS app that turns the panel into a live monitor an
 
 **[⚡ 1-Click Web Flasher](https://tony-emad.github.io/TonyOS/)** · **[📡 Web Bluetooth Remote](https://tony-emad.github.io/TonyOS/remote.html)** · **[📦 Latest Release](https://github.com/Tony-Emad/TonyOS/releases/latest)** · **[🔧 Hardware & Pinout](docs/HARDWARE.md)**
 
+If you found this while searching for an **ESP32-S3 480×480 touchscreen OS**, **Guition/Sunton/AOKIN 86-box firmware**, an **LVGL smart display**, or an **ESP32 home-control panel with a simulator**, this is the project those terms describe. TonyOS is also a useful starting point for developers who want an on-device web panel, OTA updates, Bluetooth control, or a macOS companion for an ESP32 display.
+
 <p align="center"><img src="docs/images/demo.gif" width="400" alt="A tour of TonyOS: lock screen, home, quick settings, apps and TonyX"></p>
 
 **No hardware? No problem.** The same code runs in a [simulator on macOS](#run-the-simulator-macos). All pictures here come from the simulator, and the Mac data in them is made up.
